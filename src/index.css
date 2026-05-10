@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-deep: #0a0a0a;
+    --surface: #121212;
+    --surface-elevated: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --accent: #f59e0b;
+    --accent-glow: rgba(245, 158, 11, 0.3);
+    --line: rgba(255, 255, 255, 0.1);
+  }
+
+  [data-theme='light'] {
+    --bg-deep: #f8f9fa;
+    --surface: #ffffff;
+    --surface-elevated: #f1f3f5;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6c757d;
+    --accent: #d97706;
+    --accent-glow: rgba(217, 119, 6, 0.2);
+    --line: rgba(0, 0, 0, 0.1);
+  }
+
+  body {
+    @apply bg-[var(--bg-deep)] text-[var(--text-primary)] font-sans antialiased selection:bg-amber-500/30;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[var(--surface)]/80 backdrop-blur-xl border border-[var(--line)] rounded-2xl;
+  }
+
+  .neural-button {
+    @apply relative overflow-hidden px-6 py-3 rounded-xl font-bold uppercase tracking-widest text-[10px] transition-all duration-500;
+  }
+
+  .neural-button-primary {
+    @apply bg-amber-500 text-black hover:bg-amber-400 hover:shadow-[0_0_30px_var(--accent-glow)];
+  }
+
+  .neural-button-outline {
+    @apply border border-[var(--line)] text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg-deep)];
+  }
+
+  .page-transition-enter {
+    animation: pageEnter 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-elevated);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
